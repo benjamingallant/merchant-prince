@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#26352f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Merchant Prince">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="An offline-capable historical retail dynasty management game beginning in Canada, 1875.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>The Merchant Prince — Project 1875</title>
+<style>
+:root{--ink:#26352f;--muted:#65736b;--paper:#f4f0e6;--panel:#fffdf7;--line:#d8d0bf;--accent:#8a6034;--green:#3d684e;--red:#9c433a;--gold:#b18a4d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif;-webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom)}
+button,input,select,textarea{font:inherit}button,input,select,textarea{touch-action:manipulation}button{min-height:42px}input,select,textarea{font-size:16px;min-height:42px}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #b18a4d;outline-offset:2px}button{cursor:pointer}
+.app{max-width:1100px;margin:auto;padding:14px;padding-top:calc(14px + env(safe-area-inset-top));padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+header{background:var(--ink);color:#f7f0df;border-radius:12px;padding:18px 20px;margin-bottom:14px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.kicker{font:11px/1.4 Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#d7c6a5}
+h1{font-size:clamp(23px,5vw,34px);margin:2px 0;font-weight:normal;letter-spacing:.3px}
+header .date{text-align:right;font:13px Arial,sans-serif;color:#f2e5ca}
+h2{font-size:22px;font-weight:normal;margin:0 0 10px}
+h3{font-size:17px;font-weight:normal;margin:0 0 8px}
+p{margin:7px 0}
+.small{font:12px/1.45 Arial,sans-serif;color:var(--muted)}
+.muted{color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px;box-shadow:0 2px 7px #46361a0b}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.stat{background:#ebe5d7;border-radius:8px;padding:11px;min-width:0}
+.stat span{display:block;color:var(--muted);font:11px Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px}
+.stat strong{display:block;font: bold clamp(17px,3vw,22px) Arial,sans-serif;margin-top:4px;overflow-wrap:anywhere}
+.tabs{display:flex;overflow:auto;gap:4px;border-bottom:1px solid var(--line);margin-bottom:12px}
+.tab{border:0;background:transparent;color:var(--muted);padding:10px 12px;white-space:nowrap;border-bottom:3px solid transparent}
+.tab.active{color:var(--ink);border-color:var(--accent);font-weight:bold}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}
+label{display:block;font:13px Arial,sans-serif;color:var(--muted);margin:8px 0}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:7px;background:#fffefa;color:var(--ink);margin-top:4px}
+.btn{border:1px solid var(--line);background:#f5f0e4;color:var(--ink);padding:9px 12px;border-radius:7px}
+.btn.primary{background:var(--green);color:white;border-color:var(--green)}
+.btn.danger{color:var(--red);border-color:#d9b8b2}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btnbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.product,.staff,.record{padding:11px 0;border-bottom:1px solid var(--line)}
+.product:last-child,.staff:last-child,.record:last-child{border-bottom:0}
+.product-controls{display:grid;grid-template-columns:90px 1fr 1fr;gap:7px;margin-top:8px}
+.product-controls input{margin:0}
+.pill{display:inline-block;border-radius:30px;background:#ebe5d7;padding:3px 8px;font:11px Arial,sans-serif;color:var(--muted)}
+.notice{padding:12px;border-left:4px solid var(--gold);background:#f4eedf;border-radius:4px;margin:9px 0}
+.positive{color:var(--green)}.negative{color:var(--red)}
+table{width:100%;border-collapse:collapse;font:13px Arial,sans-serif}
+td,th{padding:8px 5px;border-bottom:1px solid var(--line);text-align:right}
+td:first-child,th:first-child{text-align:left}
+th{color:var(--muted);font-weight:normal}
+.hidden{display:none!important}
+footer{font:11px Arial,sans-serif;color:var(--muted);text-align:center;padding:12px}
+@media(max-width:650px){.app{padding:9px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}header{padding:14px}.product-controls{grid-template-columns:75px 1fr 1fr}.panel{padding:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div><div class="kicker">A Canadian retail dynasty simulation</div><h1>The Merchant Prince</h1><div class="small" style="color:#d8d0bf">Project 1875 · Playable development build 1.0</div></div>
+ <div class="date"><div id="date">January 1875</div><div id="era">THE FOUNDING YEARS</div></div>
+</header>
+<section id="setup" class="panel">
+ <h2>Establish your business</h2>
+ <p class="muted">Canada, 1875. Begin as a modest merchant. Build a respected enterprise, manage its finances and attempt to carry it into the next generation.</p>
+ <div class="grid2">
+  <label>Company name<input id="companyName" value="Harrington &amp; Company" maxlength="50"></label>
+  <label>Founding town<select id="town"><option>Saint John, New Brunswick</option><option>Toronto, Ontario</option><option>Montreal, Quebec</option><option>Fredericton, New Brunswick</option><option>Halifax, Nova Scotia</option></select></label>
+  <label>Starting capital (1875 CAD)<input id="capital" type="number" min="800" max="10000" step="100" value="1800"></label>
+  <label>Founder’s approach<select id="approach"><option value="balanced">Prudent merchant</option><option value="growth">Ambitious expansionist</option><option value="service">Customer-service traditionalist</option></select></label>
+ </div>
+ <div class="btnbar"><button class="btn primary" id="start">Open the doors — January 1875</button><button class="btn" id="importStart">Import campaign</button><input id="importFileStart" type="file" accept=".json,application/json" class="hidden"></div>
+ <p class="small">All figures are nominal Canadian dollars. This is a historically inspired prototype; early economic assumptions are simplified rather than a complete reconstruction of 1875 Canadian commerce.</p>
+</section>
+<section id="game" class="hidden">
+ <div class="row" style="margin:0 2px 8px"><div><strong id="companyTitle">Company</strong><div class="small" id="townTitle">Town</div></div><span class="pill" id="companyStatus">Trading</span></div>
+ <div class="stats">
+  <div class="stat"><span>Cash on hand</span><strong id="cash">$0</strong></div>
+  <div class="stat"><span>Monthly sales</span><strong id="sales">$0</strong></div>
+  <div class="stat"><span>Outstanding debt</span><strong id="debt">$0</strong></div>
+  <div class="stat"><span>Reputation</span><strong id="reputation">50/100</strong></div>
+ </div>
+ <nav class="tabs" aria-label="Game sections">
+  <button class="tab active" data-tab="overview">Head Office</button><button class="tab" data-tab="merchandise">Merchandise</button><button class="tab" data-tab="people">Personnel</button><button class="tab" data-tab="finance">Finance</button><button class="tab" data-tab="world">World &amp; Events</button><button class="tab" data-tab="archive">Company Archive</button>
+ </nav>
+ <div id="content"></div>
+ <div class="panel">
+  <h3>Instructions to the manager</h3><p class="small">Use plain instructions for common actions. Examples: “order 25 clothing”, “set hardware price to 4.00”, “advertise 30”, “borrow 100”, or “hire an assistant”.</p>
+  <textarea id="command" rows="2" placeholder="Write an instruction..."></textarea>
+  <div class="btnbar"><button class="btn" id="submitCommand">Submit instruction</button><span id="commandResult" class="small" style="align-self:center"></span></div>
+ </div>
+ <div class="panel">
+  <div class="row" style="flex-wrap:wrap"><div><h3>Management calendar</h3><div class="small">One turn represents one month. Review decisions before closing the books.</div></div><div class="btnbar"><button class="btn" id="save">Save campaign</button><button class="btn" id="export">Export backup</button><button class="btn" id="import">Import</button><input id="importFile" type="file" accept=".json,application/json" class="hidden"></div></div>
+  <div class="btnbar"><button class="btn primary" id="advance">Close month &amp; advance →</button><button class="btn danger" id="newGame">New campaign</button></div>
+  <p id="saveStatus" class="small" aria-live="polite">Campaign autosaves in this browser after completed actions.</p>
+ </div>
+</section>
+<footer>THE MERCHANT PRINCE · A continuously expandable historical business simulation · Development build 1.0</footer>
+</div>
+<script>
+(()=> {
+"use strict";
+const $=id=>document.getElementById(id);
+const money=n=>new Intl.NumberFormat("en-CA",{style:"currency",currency:"CAD",maximumFractionDigits:0}).format(Math.round(n));
+const monthNames=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const products=[
+ {id:"clothing",name:"Clothing & textiles",cost:2.40,price:4.25,stock:100,demand:67,season:.13},
+ {id:"household",name:"Household goods",cost:1.65,price:3.10,stock:120,demand:74,season:.04},
+ {id:"hardware",name:"Hardware",cost:1.90,price:3.75,stock:90,demand:48,season:.02},
+ {id:"groceries",name:"Groceries & provisions",cost:.58,price:.88,stock:190,demand:155,season:.07},
+ {id:"general",name:"General merchandise",cost:1.10,price:2.20,stock:140,demand:91,season:.05}
+];
+const eventDeck=[
+ {id:"rail",year:1876,month:4,title:"Railway improvement",text:"Railway improvements bring new traffic and better prospects for regional trade. Delivery access may improve, although the benefits will take time to materialize.",choices:[["Prepare for increased trade",s=>{s.reputation+=2;s.demandModifier+=.035;s.cash-=25;}],["Preserve working capital",s=>{s.cash+=10;}]]},
+ {id:"supplier",year:1877,month:8,title:"A wholesaler offers favourable terms",text:"A wholesaler offers a discount on a larger order. The offer could improve margins, but would tie up cash in stock.",choices:[["Accept a $75 bulk-purchasing commitment",s=>{if(s.cash>=75){s.cash-=75;s.nextCostDiscount=.08;}else{s.reputation-=1;}}],["Decline the offer",s=>{s.reputation+=1;}]]},
+ {id:"winter",year:1878,month:2,title:"A difficult winter",text:"Severe weather reduces foot traffic and delays deliveries. You can reduce exposure or maintain inventory for customers.",choices:[["Conserve cash",s=>{s.cash+=35;s.demandModifier-=.015;}],["Maintain stock and service",s=>{s.cash-=35;s.reputation+=2;}]]},
+ {id:"charity",year:1879,month:6,title:"A local charity appeal",text:"Community leaders ask local merchants to contribute to a relief fund. A contribution may strengthen the store's standing.",choices:[["Contribute $60",s=>{if(s.cash>=60){s.cash-=60;s.reputation+=4;}else{s.reputation-=1;}}],["Contribute $20",s=>{if(s.cash>=20){s.cash-=20;s.reputation+=2;}}],["Decline",s=>{s.reputation-=2;}]]},
+ {id:"rival",year:1880,month:10,title:"A competitor cuts prices",text:"A nearby merchant has begun discounting popular merchandise. You can match prices selectively or compete on service.",choices:[["Match prices: accept lower margins",s=>{s.pricePressure=.045;s.reputation+=1;}],["Invest $35 in service and presentation",s=>{if(s.cash>=35){s.cash-=35;s.reputation+=3;}}]]},
+ {id:"fair",year:1882,month:7,title:"A regional trade fair",text:"A regional fair offers a chance to advertise your establishment to new customers.",choices:[["Spend $45 on advertising",s=>{if(s.cash>=45){s.cash-=45;s.reputation+=3;s.demandModifier+=.025;}}],["Keep expenditure low",s=>{}]]},
+ {id:"credit",year:1883,month:11,title:"Credit conditions tighten",text:"Your banker recommends reducing outstanding borrowing. Repayment would improve resilience but reduce available cash.",choices:[["Repay $100 if possible",s=>{let p=Math.min(100,s.debt,Math.max(0,s.cash));s.debt-=p;s.cash-=p;}],["Retain cash reserves",s=>{}]]},
+ {id:"clerk",year:1884,month:5,title:"An experienced clerk seeks employment",text:"An experienced clerk is available. Hiring adds a useful skill but creates an ongoing wage obligation.",choices:[["Hire the clerk at $24 per month",s=>{if(s.cash>=24){s.staff.push({id:s.nextStaff++,name:"Edwin Clarke",role:"Bookkeeper",wage:24,skill:1.08});s.cash-=24;}}],["Decline",s=>{}]]}
+];
+let state=null,activeTab="overview",pendingEvent=null;
+function createState(name,town,capital,approach){
+ return {version:1,name,town,year:1875,month:1,cash:capital,debt:0,creditLimit:Math.max(500,capital*.45),reputation:approach==="service"?58:50,morale:75,demandModifier:approach==="growth"?.025:0,pricePressure:0,nextCostDiscount:0,advertising:approach==="growth"?18:10,rent:town.includes("Toronto")?58:town.includes("Montreal")?56:town.includes("Halifax")?49:42,utilities:12,staff:[{id:1,name:"Thomas Bell",role:"Senior clerk",wage:25,skill:1.05},{id:2,name:"Mary Wilson",role:"Shop assistant",wage:18,skill:1},{id:3,name:"James Reid",role:"Shop assistant",wage:18,skill:1}],nextStaff:4,products:products.map(p=>({...p})),lastSales:0,lastNet:0,lastGross:0,lastExpenses:0,history:[],log:["January 1875: "+name+" opens its doors in "+town+"."],seenEvents:[],insolvent:false,annualReports:[],lastShortage:0};
+}
+function log(text){state.log.push(`${monthNames[state.month-1]} ${state.year}: ${text}`);if(state.log.length>250)state.log.shift();}
+function save(silent=false){
+ if(!state)return;try{localStorage.setItem("merchantPrinceCampaign",JSON.stringify(state));$("saveStatus").textContent="Saved locally in this browser · "+new Date().toLocaleTimeString();}catch(e){$("saveStatus").textContent="Browser storage unavailable. Use Export backup to preserve your campaign.";}
+}
+function loadData(data){
+ if(!data||!data.products||!data.staff||!Number.isFinite(data.year))throw new Error("This file does not contain a valid Merchant Prince campaign.");
+ state=data;pendingEvent=null;$("setup").classList.add("hidden");$("game").classList.remove("hidden");render();save(true);
+}
+function start(){
+ const capital=Number($("capital").value);if(!Number.isFinite(capital)||capital<800||capital>10000){alert("Starting capital must be between $800 and $10,000.");return;}
+ state=createState($("companyName").value.trim()||"Harrington & Company",$("town").value,capital,$("approach").value);
+ $("setup").classList.add("hidden");$("game").classList.remove("hidden");activeTab="overview";render();save(true);
+}
+function updateHeader(){
+ $("date").textContent=monthNames[state.month-1]+" "+state.year;
+ $("era").textContent=state.year<1900?"THE FOUNDING YEARS":state.year<1920?"THE DEPARTMENT STORE AGE":state.year<1946?"EXPANSION & ADVERSITY":state.year<1980?"THE GOLDEN AGE":state.year<2000?"CONSOLIDATION":"THE MODERN RETAIL ERA";
+ $("companyTitle").textContent=state.name;$("townTitle").textContent=state.town+" · Founded 1875";
+ $("cash").textContent=money(state.cash);$("sales").textContent=money(state.lastSales);$("debt").textContent=money(state.debt);$("reputation").textContent=Math.round(state.reputation)+"/100";
+ $("companyStatus").textContent=state.insolvent?"Cash crisis":"Trading";
+}
+function metric(label,value){return `<div class="row" style="padding:7px 0;border-bottom:1px solid var(--line)"><span class="small">${label}</span><strong>${value}</strong></div>`;}
+function render(){
+ if(!state)return;updateHeader();
+ document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===activeTab));
+ const c=$("content");
+ if(activeTab==="overview"){
+  const stockValue=state.products.reduce((a,p)=>a+p.stock*p.cost,0),payroll=state.staff.reduce((a,x)=>a+x.wage,0);
+  c.innerHTML=`<div class="panel"><h2>Company overview</h2><p class="muted">Your immediate task is to establish reliable trade, maintain working capital and earn the confidence of local customers.</p>${metric("Employees",state.staff.length)}${metric("Monthly payroll",money(payroll))}${metric("Inventory at cost",money(stockValue))}${metric("Last month's gross profit",money(state.lastGross))}${metric("Last month's net result",`<span class="${state.lastNet>=0?"positive":"negative"}">${money(state.lastNet)}</span>`)}</div>
+  <div class="grid2"><div class="panel"><h3>Trading conditions</h3>${metric("Customer reputation",Math.round(state.reputation)+"/100")}${metric("Staff morale",Math.round(state.morale)+"/100")}${metric("Monthly advertising",money(state.advertising))}${metric("Store rent",money(state.rent))}</div><div class="panel"><h3>Management advice</h3><p class="small">${state.cash<200?"Cash reserves are dangerously low. Consider reducing purchases or arranging credit.":state.lastShortage>50?"Some customer demand went unmet. Review stock levels.":state.reputation<35?"Customer confidence is weak. Consider service and presentation.":"Review stock turnover and preserve sufficient cash for wages and suppliers."}</p><p class="small">A profitable month does not guarantee liquidity. Inventory and credit decisions matter.</p></div></div>`;
+ } else if(activeTab==="merchandise"){
+  c.innerHTML=`<div class="panel"><h2>Merchandise &amp; purchasing</h2><p class="small">Orders are paid immediately and arrive before the next monthly trading period. Price changes affect demand.</p>${state.products.map(p=>`<div class="product"><div class="row"><strong>${p.name}</strong><span class="pill">${p.stock} units</span></div><div class="small">Wholesale ${money(p.cost)} · Retail ${money(p.price)} · Gross margin ${Math.round((p.price-p.cost)/p.price*100)}%</div><div class="product-controls"><input type="number" min="1" max="500" value="25" id="qty-${p.id}" aria-label="Quantity to order"><button class="btn" data-order="${p.id}">Order stock</button><button class="btn" data-price="${p.id}">Change price</button></div></div>`).join("")}</div>`;
+ } else if(activeTab==="people"){
+  c.innerHTML=`<div class="panel"><h2>Personnel register</h2><p class="small">Wages are recurring monthly expenses. Staff skill modestly improves service and demand.</p>${state.staff.map((p,i)=>`<div class="staff row"><div><strong>${p.name}</strong><div class="small">${p.role} · ${money(p.wage)}/month</div></div><button class="btn danger" data-dismiss="${i}" ${state.staff.length<=1?"disabled":""}>Dismiss</button></div>`).join("")}<div class="btnbar"><button class="btn primary" id="hire">Hire shop assistant · $19/month</button></div></div>`;
+ } else if(activeTab==="finance"){
+  const inventory=state.products.reduce((a,p)=>a+p.stock*p.cost,0),fixed=state.rent+state.utilities+state.advertising+state.staff.reduce((a,p)=>a+p.wage,0);
+  c.innerHTML=`<div class="panel"><h2>Finance &amp; accounts</h2><p class="small">Illustrative borrowing rate: 8% annually. Credit limit: ${money(state.creditLimit)}.</p>${metric("Cash reserves",money(state.cash))}${metric("Inventory at cost",money(inventory))}${metric("Outstanding debt",money(state.debt))}${metric("Estimated net assets before other liabilities",money(state.cash+inventory-state.debt))}${metric("Monthly fixed operating costs",money(fixed))}${metric("Last month sales",money(state.lastSales))}${metric("Last month net income",money(state.lastNet))}<div class="grid2"><label>Borrow amount<input id="borrowAmount" type="number" min="1" value="100"></label><label>Repayment amount<input id="repayAmount" type="number" min="1" value="100"></label></div><div class="btnbar"><button class="btn" id="borrow">Draw credit</button><button class="btn" id="repay">Repay debt</button></div><label>Monthly advertising budget<input id="adBudget" type="number" min="0" max="500" value="${state.advertising}"></label><button class="btn" id="setAd">Update advertising budget</button></div>`;
+ } else if(activeTab==="world"){
+  c.innerHTML=`<div class="panel"><h2>World &amp; events</h2><p class="small">The historical world is introduced progressively. Events currently included are illustrative, with their effects processed by the simulation.</p><div class="notice"><strong>Current historical context: ${state.year}</strong><p class="small">${state.year<1880?"Canada's post-Confederation economy is developing amid railway construction, regional trade and urban growth.":state.year<1900?"Industrialization, expanding transport networks and urbanization are changing the Canadian marketplace.":"The company is entering a later historical period. Additional economic systems will be introduced in future versions."}</p></div><h3>Company conditions</h3>${metric("Demand modifier",((state.demandModifier)*100).toFixed(1)+"%")}${metric("Price competition",((state.pricePressure)*100).toFixed(1)+"%")}${metric("Historical events encountered",state.seenEvents.length)}<h3 style="margin-top:14px">Upcoming event milestones</h3>${eventDeck.filter(e=>!state.seenEvents.includes(e.id)).map(e=>`<div class="record"><strong>${e.year} · ${monthNames[e.month-1]} — ${e.title}</strong><div class="small">${e.text}</div></div>`).join("")||"<p class='small'>All currently programmed events have occurred.</p>"}</div>`;
+ } else if(activeTab==="archive"){
+  c.innerHTML=`<div class="panel"><h2>Corporate archive</h2><p class="small">A permanent record of important company events and decisions.</p>${state.log.slice().reverse().map(x=>`<div class="record small">${escapeHtml(x)}</div>`).join("")}</div><div class="panel"><h2>Annual reports</h2>${state.annualReports.length?state.annualReports.slice().reverse().map(r=>`<div class="record"><div class="row"><strong>${r.year}</strong><span class="pill">${r.net>=0?"Profit":"Loss"}</span></div><div class="small">Revenue ${money(r.sales)} · Net result ${money(r.net)} · Closing cash ${money(r.cash)}</div></div>`).join(""):"<p class='small'>Your first annual report will be produced at the end of 1875.</p>"}</div>`;
+ }
+}
+function escapeHtml(x){return String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function applyEvent(e){
+ pendingEvent=e;
+ const c=$("content");activeTab="world";render();
+ c.innerHTML=`<div class="panel"><span class="pill">SPECIAL EVENT · ${monthNames[state.month-1]} ${state.year}</span><h2 style="margin-top:9px">${e.title}</h2><p>${e.text}</p><h3 style="margin-top:15px">Your decision</h3><div class="btnbar" style="display:grid">${e.choices.map((choice,i)=>`<button class="btn" data-event-choice="${i}" style="text-align:left">${choice[0]}</button>`).join("")}</div></div>`;
+}
+function advanceMonth(){
+ if(state.insolvent){alert("The company is in a cash crisis. Use the finance tools or begin a new campaign.");return;}
+ let revenue=0,cogs=0,shortage=0;
+ const season=Math.sin((state.month-1)/12*Math.PI*2);
+ const skill=state.staff.reduce((a,p)=>a+(p.skill||1),0)/Math.max(1,state.staff.length);
+ state.products.forEach(p=>{
+  const priceRatio=p.price/Math.max(.01,p.cost*1.75);
+  const priceEffect=Math.max(.52,Math.min(1.3,1.08-(priceRatio-1)*.48));
+  const staffEffect=.96+Math.min(.12,(skill-1)*.2);
+  const repEffect=.72+state.reputation/180;
+  const seasonal=1+p.season*season;
+  let demand=Math.max(0,Math.round(p.demand*seasonal*priceEffect*staffEffect*repEffect*(1+state.demandModifier)*(1-state.pricePressure)));
+  const sold=Math.min(p.stock,demand);
+  p.stock-=sold;shortage+=Math.max(0,demand-sold);
+  revenue+=sold*p.price;cogs+=sold*p.cost;
+ });
+ const wages=state.staff.reduce((a,p)=>a+p.wage,0);
+ const interest=state.debt*.08/12;
+ const gross=revenue-cogs;
+ const expenses=wages+state.rent+state.utilities+state.advertising+interest;
+ const net=gross-expenses;
+ state.cash+=net;
+ state.lastSales=revenue;state.lastGross=gross;state.lastExpenses=expenses;state.lastNet=net;state.lastShortage=shortage;
+ state.reputation=Math.max(0,Math.min(100,state.reputation+(net>0?0.7:-.8)+(shortage>35?-1.5:0)));
+ state.morale=Math.max(0,Math.min(100,state.morale+(net>=0?.3:-1)));
+ log(`Sales ${money(revenue)}; gross profit ${money(gross)}; operating expenses ${money(expenses)}; net ${net>=0?"profit ":"loss "}${money(Math.abs(net))}.`);
+ state.demandModifier*=.75;state.pricePressure*=.7;
+ if(state.nextCostDiscount>0){state.products.forEach(p=>p.cost*=1-state.nextCostDiscount);state.nextCostDiscount=0;log("A negotiated wholesale discount reduced merchandise costs.");}
+ const finishedYear=state.year,finishedMonth=state.month;
+ state.month++;
+ if(state.month>12){
+  state.month=1;
+  const rows=state.history.filter(r=>r.year===finishedYear);
+  const annual={year:finishedYear,sales:rows.reduce((a,r)=>a+r.sales,0)+revenue,net:rows.reduce((a,r)=>a+r.net,0)+net,cash:state.cash};
+  state.annualReports.push(annual);
+  log(`Annual report completed: revenue ${money(annual.sales)}, net ${money(annual.net)}, closing cash ${money(annual.cash)}.`);
+ }
+ state.history.push({year:finishedYear,month:finishedMonth,sales:revenue,cogs,expenses,net,cash:state.cash});
+ if(state.cash<0){state.insolvent=true;log("Cash reserves have fallen below zero. The company requires emergency financing or restructuring.");}
+ render();save(true);
+ const ev=eventDeck.find(e=>e.year===state.year&&e.month===state.month&&!state.seenEvents.includes(e.id));
+ if(ev){applyEvent(ev);save(true);}
+ else if(state.month===1){const r=state.annualReports[state.annualReports.length-1];alert(`Annual review — ${r.year}\nRevenue: ${money(r.sales)}\nNet result: ${money(r.net)}\nClosing cash: ${money(r.cash)}`);}
+}
+function handleCommand(){
+ const raw=$("command").value.trim(),v=raw.toLowerCase();let m,done=false,msg="";
+ if(!v){msg="Enter an instruction first.";}
+ else if((m=v.match(/(?:order|buy|purchase)\s+(\d+)\s+(?:units?\s+of\s+)?(clothing|household|hardware|groceries|general)/))){
+  const p=state.products.find(x=>x.id===m[2]),q=Number(m[1]),cost=q*p.cost;
+  if(q<1||q>500)msg="Order between 1 and 500 units.";
+  else if(cost>state.cash)msg="Insufficient cash for that order.";
+  else{p.stock+=q;state.cash-=cost;log(`Ordered ${q} units of ${p.name} for ${money(cost)}.`);done=true;}
+ }else if((m=v.match(/(?:set|change)\s+(clothing|household|hardware|groceries|general)\s+price\s+to\s+([\d.]+)/))){
+  const p=state.products.find(x=>x.id===m[1]),price=Number(m[2]);if(price<=p.cost)msg="The retail price must exceed wholesale cost.";else{p.price=price;log(`Changed ${p.name} retail price to ${money(price)}.`);done=true;}
+ }else if((m=v.match(/(?:raise|increase)\s+(clothing|household|hardware|groceries|general)\s+prices?\s+by\s+([\d.]+)%/))){
+  const p=state.products.find(x=>x.id===m[1]);p.price*=1+Number(m[2])/100;log(`Raised ${p.name} price by ${m[2]}%.`);done=true;
+ }else if((m=v.match(/advertis(?:e|ing)\s+\$?([\d.]+)/))){
+  const n=Number(m[1]);if(n<0||n>500)msg="Advertising must be between $0 and $500 monthly.";else{state.advertising=n;log(`Set monthly advertising to ${money(n)}.`);done=true;}
+ }else if((m=v.match(/borrow\s+\$?([\d,]+)/))){
+  const n=Number(m[1].replace(/,/g,""));if(n<=0||state.debt+n>state.creditLimit)msg="That would exceed the current credit limit.";else{state.debt+=n;state.cash+=n;log(`Borrowed ${money(n)} from the bank.`);done=true;}
+ }else if(v.includes("hire")&&v.includes("assistant")){
+  state.staff.push({id:state.nextStaff++,name:"New shop assistant",role:"Shop assistant",wage:19,skill:1});log("Hired a shop assistant at $19 per month.");done=true;
+ }else msg='Not recognized. Try “order 25 clothing”, “set hardware price to 4.00”, “advertise 30”, “borrow 100”, or “hire an assistant”.';
+ if(done){$("command").value="";msg="Instruction processed and recorded.";}$("commandResult").textContent=msg;render();save(true);
+}
+function exportSave(){
+ const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+ a.href=url;a.download="merchant-prince-"+state.year+"-"+String(state.month).padStart(2,"0")+".json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function importFile(file){
+ if(!file)return;const reader=new FileReader();reader.onload=()=>{try{loadData(JSON.parse(reader.result));alert("Campaign imported successfully.");}catch(e){alert("Could not import campaign: "+e.message);}};reader.readAsText(file);
+}
+$("start").addEventListener("click",start);
+$("save").addEventListener("click",()=>save());
+$("export").addEventListener("click",exportSave);
+$("import").addEventListener("click",()=>$("importFile").click());
+$("importStart").addEventListener("click",()=>$("importFileStart").click());
+$("importFile").addEventListener("change",e=>importFile(e.target.files[0]));
+$("importFileStart").addEventListener("change",e=>importFile(e.target.files[0]));
+$("advance").addEventListener("click",advanceMonth);
+$("submitCommand").addEventListener("click",handleCommand);
+$("command").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();handleCommand();}});
+$("newGame").addEventListener("click",()=>{if(confirm("Start a new campaign? Export a backup first if you want to preserve the current one.")){if(confirm("This will replace the saved campaign in this browser. Continue?")){localStorage.removeItem("merchantPrinceCampaign");state=null;$("game").classList.add("hidden");$("setup").classList.remove("hidden");}}});
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{activeTab=b.dataset.tab;render();}));
+$("content").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b||!state)return;
+ if(b.dataset.order){const p=state.products.find(x=>x.id===b.dataset.order),q=Number($("qty-"+p.id).value),cost=q*p.cost;if(!Number.isInteger(q)||q<1||q>500){alert("Order between 1 and 500 units.");return;}if(cost>state.cash){alert("Insufficient cash.");return;}p.stock+=q;state.cash-=cost;log(`Purchased ${q} units of ${p.name} for ${money(cost)}.`);render();save(true);}
+ if(b.dataset.price){const p=state.products.find(x=>x.id===b.dataset.price),v=prompt(`New retail price for ${p.name}. Current: ${money(p.price)}. Wholesale: ${money(p.cost)}.`,p.price);if(v!==null){const n=Number(v);if(!Number.isFinite(n)||n<=p.cost){alert("Retail price must be greater than wholesale cost.");return;}p.price=n;log(`Changed ${p.name} retail price to ${money(n)}.`);render();save(true);}}
+ if(b.dataset.dismiss!==undefined){const i=Number(b.dataset.dismiss);if(state.staff.length<=1)return;const p=state.staff.splice(i,1)[0];log(`Dismissed ${p.name}.`);render();save(true);}
+ if(b.id==="hire"){if(state.cash<19){alert("Insufficient cash to hire.");return;}state.staff.push({id:state.nextStaff++,name:"New shop assistant",role:"Shop assistant",wage:19,skill:1});state.cash-=19;log("Hired a new shop assistant.");render();save(true);}
+ if(b.id==="borrow"){const n=Number($("borrowAmount").value);if(!Number.isFinite(n)||n<=0||state.debt+n>state.creditLimit){alert("Invalid borrowing amount or credit limit exceeded.");return;}state.cash+=n;state.debt+=n;log(`Borrowed ${money(n)}.`);render();save(true);}
+ if(b.id==="repay"){const n=Number($("repayAmount").value);if(!Number.isFinite(n)||n<=0||n>state.cash||n>state.debt){alert("Repayment must be positive and cannot exceed cash or outstanding debt.");return;}state.cash-=n;state.debt-=n;log(`Repaid ${money(n)} of bank debt.`);render();save(true);}
+ if(b.id==="setAd"){const n=Number($("adBudget").value);if(!Number.isFinite(n)||n<0||n>500){alert("Advertising budget must be between $0 and $500.");return;}state.advertising=n;log(`Changed monthly advertising budget to ${money(n)}.`);render();save(true);}
+ if(b.dataset.eventChoice!==undefined&&pendingEvent){const choice=pendingEvent.choices[Number(b.dataset.eventChoice)];choice[1](state);log(`Event decision: ${choice[0]}.`);state.seenEvents.push(pendingEvent.id);pendingEvent=null;render();save(true);}
+});
+try{const saved=localStorage.getItem("merchantPrinceCampaign");if(saved){const data=JSON.parse(saved);if(data&&data.products&&data.staff){const resume=document.createElement("button");resume.className="btn";resume.textContent="Resume saved campaign";resume.style.marginLeft="8px";resume.addEventListener("click",()=>loadData(data));$("start").after(resume);}}}catch(e){}
+})();
+</script>
+<script>
+// Register the offline application shell when served from HTTPS or localhost.
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
